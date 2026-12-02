@@ -45,6 +45,9 @@
 
 .skills__title span {
   color: var(--clr-red);
+  text-decoration: underline dotted #f3a5d2;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
 }
 
 .skills__sub {

@@ -4,80 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naitik — Unfiltered</title>
-  <meta name="author" content="Naitik" />
+  <title>Naitik — is niche.</title>
   <meta name="description"
-    content="Naitik's unfiltered corner — chaos, movies, designs, experiments, and curiosity." />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <link rel="canonical" href="https://naitiklearn.github.io/naitik-portfolio/" />
-
-  <!-- Open Graph / Facebook / LinkedIn -->
-  <meta property="og:site_name" content="Naitik" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Naitik — Unfiltered" />
-  <meta property="og:description"
-    content="Naitik's unfiltered corner — chaos, movies, designs, experiments, and curiosity." />
-  <meta property="og:url" content="https://naitiklearn.github.io/naitik-portfolio/" />
-  <meta property="og:image" content="https://naitiklearn.github.io/naitik-portfolio/new-abtmeimage.png" />
-  <meta property="profile:first_name" content="Naitik" />
-  <meta property="profile:username" content="nAItiklearn" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Naitik — Unfiltered" />
-  <meta name="twitter:description"
-    content="Naitik's unfiltered corner — chaos, movies, designs, experiments, and curiosity." />
-  <meta name="twitter:image" content="https://naitiklearn.github.io/naitik-portfolio/new-abtmeimage.png" />
-
-  <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://naitiklearn.github.io/naitik-portfolio/#person",
-        "name": "Naitik",
-        "alternateName": ["nAItiklearn"],
-        "description": "Naitik's unfiltered personal website and creative playground.",
-        "url": "https://naitiklearn.github.io/naitik-portfolio/",
-        "image": "https://naitiklearn.github.io/naitik-portfolio/new-abtmeimage.png",
-        "email": "mailto:naiitik1526@gmail.com",
-        "sameAs": [
-          "https://github.com/nAItiklearn",
-          "https://www.linkedin.com/in/nAItiklearn",
-          "https://www.instagram.com/naitiknyc/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://naitiklearn.github.io/naitik-portfolio/#website",
-        "url": "https://naitiklearn.github.io/naitik-portfolio/",
-        "name": "Naitik — Unfiltered",
-        "description": "Naitik's unfiltered personal space and playground",
-        "publisher": {
-          "@id": "https://naitiklearn.github.io/naitik-portfolio/#person"
-        },
-        "inLanguage": "en"
-      }
-    ]
-  }
-  </script>
+    content="Naitik. 17-year-old builder from India. Student developer, designer, and curious learner. Building SeekPDF, games, and open-source tools through Hack Club." />
 
   <!-- Favicon -->
   <link rel="shortcut icon" href="favicon-static.ico?v=2" type="image/x-icon" />
-  <link id="favicon-animated" rel="icon" href="favicon.gif" type="image/gif" />
-  <script src="js/favicon.js"></script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Black+Han+Sans&family=Syne:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Patrick+Hand&display=swap"
     rel="stylesheet" />
-
-  <!-- Lenis CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
 
   <!-- Portfolio styles -->
   <link rel="stylesheet" href="css/tokens.css" />
@@ -86,20 +25,15 @@
   <link rel="stylesheet" href="css/hero.css?v=6" />
   <link rel="stylesheet" href="css/marquee.css" />
   <link rel="stylesheet" href="css/about.css" />
-  <link rel="stylesheet" href="css/work.css" />
+  <link rel="stylesheet" href="css/work.css?v=3" />
+  <link rel="stylesheet" href="css/projects.css" />
   <link rel="stylesheet" href="css/designs.css?v=3" />
-  <link rel="stylesheet" href="css/skills.css" />
   <link rel="stylesheet" href="css/scrapbook.css" />
+  <link rel="stylesheet" href="css/skills.css" />
   <link rel="stylesheet" href="css/contact.css" />
-  <link rel="stylesheet" href="css/cursor.css?v=1" />
 </head>
 
 <body>
-
-  <!-- Custom Animated Cursor (Desktop only) -->
-  <div id="custom-cursor" aria-hidden="true">
-    <img src="cursor.gif" alt="" />
-  </div>
 
   <!-- =============================================
      NAV
@@ -110,13 +44,15 @@
     <ul class="nav__links">
       <li><a href="#about" class="nav__link">About</a></li>
       <li><a href="#work" class="nav__link">I Love Movies</a></li>
+      <li><a href="#projects" class="nav__link">Projects</a></li>
       <li><a href="#designs" class="nav__link">Designs</a></li>
-      <li><a href="#skills" class="nav__link">Skills</a></li>
       <li><a href="#scrapbook" class="nav__link">Scrapbook</a></li>
+      <li><a href="#skills" class="nav__link">Skills</a></li>
       <li><a href="#contact" class="nav__cta">Say Hi to goat</a></li>
     </ul>
 
-    <button class="nav__hamburger" id="nav-hamburger" aria-label="Open menu">
+    <button class="nav__hamburger" id="nav-hamburger" aria-label="Open menu" aria-controls="nav-mobile"
+      aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -126,9 +62,10 @@
     <button class="nav__mobile-close" id="nav-mobile-close">✕ Close</button>
     <a href="#about" class="nav__mobile-link">About</a>
     <a href="#work" class="nav__mobile-link">I Love Movies</a>
+    <a href="#projects" class="nav__mobile-link">Projects</a>
     <a href="#designs" class="nav__mobile-link">Designs</a>
-    <a href="#skills" class="nav__mobile-link">Skills</a>
     <a href="#scrapbook" class="nav__mobile-link">Scrapbook</a>
+    <a href="#skills" class="nav__mobile-link">Skills</a>
     <a href="#contact" class="nav__mobile-link">Contact</a>
   </div>
 
@@ -144,34 +81,34 @@
     <!-- Draggable Canvas Area: 10 interactive floating cutout stickers -->
     <div class="hero__canvas" id="hero-canvas" aria-label="Interactive floating stickers">
       <div class="hero__sticker hero__sticker--cupcake" title="Drag me!">
-        <img src="components/hero-sec/cat_cupcake.png" alt="Cat Cupcake Sticker" draggable="false" />
+        <img src="components/hero-sec/cat_cupcake.webp" width="164" height="168" alt="Cat Cupcake Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--batman" title="Drag me!">
-        <img src="components/hero-sec/batman.png" alt="Batman Sticker" draggable="false" />
+        <img src="components/hero-sec/batman.webp" width="142" height="168" alt="Batman Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--banana" title="Drag me!">
-        <img src="components/hero-sec/banana_cat.png" alt="Banana Cat Sticker" draggable="false" />
+        <img src="components/hero-sec/banana_cat.webp" width="84" height="168" alt="Banana Cat Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--nyan" title="Drag me!">
-        <img src="components/hero-sec/nyan_cat.png" alt="Nyan Cat Sticker" draggable="false" />
+        <img src="components/hero-sec/nyan_cat.webp" width="168" height="91" alt="Nyan Cat Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--horn" title="Drag me!">
-        <img src="components/hero-sec/french_horn.png" alt="Blue French Horn Sticker" draggable="false" />
+        <img src="components/hero-sec/french_horn.webp" width="168" height="107" alt="Blue French Horn Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--ironman" title="Drag me!">
-        <img src="components/hero-sec/ironman.png" alt="Lego Ironman Sticker" draggable="false" />
+        <img src="components/hero-sec/ironman.webp" width="104" height="168" alt="Lego Ironman Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--kafka" title="Drag me!">
-        <img src="components/hero-sec/kafka.png" alt="Franz Kafka Sticker" draggable="false" />
+        <img src="components/hero-sec/kafka.webp" width="168" height="148" alt="Franz Kafka Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--gengar" title="Drag me!">
-        <img src="components/hero-sec/gengar.png" alt="Gengar Sticker" draggable="false" />
+        <img src="components/hero-sec/gengar.webp" width="168" height="167" alt="Gengar Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--charizard" title="Drag me!">
-        <img src="components/hero-sec/charizard.png" alt="Charizard Sticker" draggable="false" />
+        <img src="components/hero-sec/charizard.webp" width="168" height="158" alt="Charizard Sticker" draggable="false" />
       </div>
       <div class="hero__sticker hero__sticker--hp" title="Drag me!">
-        <img src="components/hero-sec/hp.png" alt="Harry Potter Sticker" draggable="false" />
+        <img src="components/hero-sec/hp.webp" width="94" height="168" alt="Harry Potter Sticker" draggable="false" />
       </div>
     </div>
 
@@ -185,12 +122,14 @@
         <div style="position: relative; display: inline-block;">
           <span
             style="position: absolute; top: -28px; left: 50%; transform: translateX(-50%); font-size: 2rem; z-index: 6;">📌</span>
-          <img src="components/hero-sec/main-image.jpeg" alt="Naitik"
+          <img src="components/hero-sec/main-image-400.webp"
+            srcset="components/hero-sec/main-image-260.webp 260w, components/hero-sec/main-image-400.webp 400w"
+            sizes="(max-width: 768px) 130px, 200px" width="400" height="400" alt="Naitik"
             style="width: clamp(130px, 14vw, 200px); height: auto; display: block; box-shadow: 4px 6px 20px rgba(0,0,0,0.5);">
         </div>
       </div>
 
-      <h1 class="hero__tagline" aria-label="Naitik"
+      <h1 class="hero__tagline"
         style="font-family: 'Black Han Sans', 'Montserrat', sans-serif; font-size: clamp(4rem, 12vw, 12rem); font-weight: 900; margin: 0; line-height: 1; color: #f5e642; text-shadow: 5px 5px 0px #1a1a00, 8px 8px 0px rgba(0,0,0,0.4); letter-spacing: -0.02em;">
         NAITIK
       </h1>
@@ -263,24 +202,26 @@
     <div class="about-panel about-panel--1">
       <div class="about-panel__inner">
         <div class="about-panel__col">
-          <img src="new-abtmeimage.png" alt="Naitik"
+          <img src="new-abtmeimage.webp"
+            srcset="new-abtmeimage-480.webp 480w, new-abtmeimage-680.webp 680w"
+            sizes="(max-width: 700px) 342px, 500px" width="797" height="960" alt="Naitik" loading="lazy" decoding="async"
             style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); max-width: 500px;" />
         </div>
         <div class="about-panel__col">
           <div style="position: relative; display: inline-block; width: 100%;">
             <!-- About Me frame border -->
-            <img src="text-des.png" alt="" aria-hidden="true"
+            <img src="text-des.png" width="736" height="1096" alt="" aria-hidden="true" loading="lazy"
               style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 0;">
             <!-- Text sits inside the frame's inner white area -->
             <div style="position: relative; z-index: 1; padding: 3.5rem 3rem 3.5rem 3rem;">
               <p class="about-panel__num">01 / about</p>
               <h2 class="about-panel__heading" style="margin-bottom: 1rem; font-size: clamp(1.4rem, 3vw, 2.4rem);">
                 yo!!<br>I'm<br>Naitik.</h2>
-              <p class="about-panel__body" style="font-size: clamp(0.78rem, 1.2vw, 0.92rem); line-height: 1.6;">
+              <p class="about-panel__body" style="font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.6;">
                 i'm <strong>17 year old</strong> from lucknow. I use arch btw.
               </p>
               <blockquote class="about-panel__quote"
-                style="margin-top: 1.5rem; font-size: clamp(0.75rem, 1.1vw, 0.88rem);">
+                style="margin-top: 1.5rem; font-size: clamp(0.9rem, 1.2vw, 1.05rem);">
                 "I don't have a signature style. I just try out new things , increase my knowlege so that my future kids
                 can flex about having a nerdy handsome dad"
               </blockquote>
@@ -294,25 +235,26 @@
     <div class="about-panel about-panel--2">
       <div class="about-panel__inner">
         <div class="about-panel__col">
-          <img src="image.png" alt="Building"
+          <img src="image.webp" srcset="image-480.webp 480w, image.webp 640w"
+            sizes="(max-width: 700px) 342px, 500px" width="640" height="559" alt="Building" loading="lazy" decoding="async"
             style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); max-width: 500px;" />
         </div>
         <div class="about-panel__col">
           <div style="position: relative; display: inline-block; width: 100%;">
             <!-- Windows 95-style frame border -->
-            <img src="text-des.png" alt="" aria-hidden="true"
+            <img src="text-des.png" width="736" height="1096" alt="" aria-hidden="true" loading="lazy"
               style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 0;">
             <!-- Text sits inside the frame's inner white area -->
             <div style="position: relative; z-index: 1; padding: 3.5rem 3rem 3.5rem 3rem;">
               <p class="about-panel__num">02 / building</p>
               <h2 class="about-panel__heading" style="margin-bottom: 1rem; font-size: clamp(1.4rem, 3vw, 2.4rem);">
                 I<br>Ship<br>Things.</h2>
-              <p class="about-panel__body" style="font-size: clamp(0.78rem, 1.2vw, 0.92rem); line-height: 1.6;">
+              <p class="about-panel__body" style="font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.6;">
                 Right now I'm working on <em> C </em> by making different projects. <br><br>Also experimenting with
                 <strong>ML, </strong> AI, Open Source, making games with <strong>Pygame</strong>.
               </p>
               <blockquote class="about-panel__quote"
-                style="margin-top: 1.5rem; font-size: clamp(0.75rem, 1.1vw, 0.88rem);">
+                style="margin-top: 1.5rem; font-size: clamp(0.9rem, 1.2vw, 1.05rem);">
                 "I doomscroll, chase weird rabbit holes, and accidentally turn them into software projects."
               </blockquote>
             </div>
@@ -325,20 +267,22 @@
     <div class="about-panel about-panel--3">
       <div class="about-panel__inner">
         <div class="about-panel__col">
-          <img src="weirdsection-image.png" alt="Weirdly curious"
+          <img src="weirdsection-image.webp"
+            srcset="weirdsection-image-480.webp 480w, weirdsection-image-640.webp 640w"
+            sizes="(max-width: 700px) 342px, 500px" width="735" height="716" alt="Weirdly curious" loading="lazy" decoding="async"
             style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); max-width: 500px;" />
         </div>
         <div class="about-panel__col">
           <div style="position: relative; display: inline-block; width: 100%;">
             <!-- Windows 95-style frame border -->
-            <img src="text-des.png" alt="" aria-hidden="true"
+            <img src="text-des.png" width="736" height="1096" alt="" aria-hidden="true" loading="lazy"
               style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 0;">
             <!-- Text sits inside the frame's inner white area -->
             <div style="position: relative; z-index: 1; padding: 3.5rem 3rem 3.5rem 3rem;">
               <p class="about-panel__num">03 / obsessions</p>
               <h2 class="about-panel__heading" style="margin-bottom: 1rem; font-size: clamp(1.4rem, 3vw, 2.4rem);">
                 Weirdly<br>Curious.</h2>
-              <p class="about-panel__body" style="font-size: clamp(0.78rem, 1.2vw, 0.92rem); line-height: 1.6;">
+              <p class="about-panel__body" style="font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.6;">
                 Outside of code, I'm fascinated by <em>games like valo, story based games</em>, movies, different music
                 genres, lore, and random things humans have invented..<br><br>
                 I learn weird things and connect them into new project ideas. 1 teer se 2 nishane hihi.
@@ -353,26 +297,28 @@
     <div class="about-panel about-panel--4">
       <div class="about-panel__inner">
         <div class="about-panel__col">
-          <img src="connect-ideas-image.png" alt="Connect Ideas"
+          <img src="connect-ideas-image.webp"
+            srcset="connect-ideas-image-480.webp 480w, connect-ideas-image-640.webp 640w"
+            sizes="(max-width: 700px) 342px, 500px" width="736" height="736" alt="Connect Ideas" loading="lazy" decoding="async"
             style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); max-width: 500px;" />
         </div>
         <div class="about-panel__col">
           <div style="position: relative; display: inline-block; width: 100%;">
             <!-- Windows 95-style frame border -->
-            <img src="text-des.png" alt="" aria-hidden="true"
+            <img src="text-des.png" width="736" height="1096" alt="" aria-hidden="true" loading="lazy"
               style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 0;">
             <!-- Text sits inside the frame's inner white area -->
             <div style="position: relative; z-index: 1; padding: 3.5rem 3rem 3.5rem 3rem;">
               <p class="about-panel__num">04 / philosophy</p>
               <h2 class="about-panel__heading" style="margin-bottom: 1rem; font-size: clamp(1.4rem, 3vw, 2.4rem);">
                 Connect<br>Ideas.</h2>
-              <p class="about-panel__body" style="font-size: clamp(0.78rem, 1.2vw, 0.92rem); line-height: 1.6;">
+              <p class="about-panel__body" style="font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.6;">
                 If you enjoy building, learning, or having thoughtful conversations about <em>games, tech,
                   design, web3,Ai</em> OR just wanna vibe on something <br><br>
                 <strong>I'd love to connect.</strong>
               </p>
               <blockquote class="about-panel__quote"
-                style="margin-top: 1.5rem; font-size: clamp(0.75rem, 1.1vw, 0.88rem);">
+                style="margin-top: 1.5rem; font-size: clamp(0.9rem, 1.2vw, 1.05rem);">
                 "meow"
               </blockquote>
             </div>
@@ -398,118 +344,128 @@
 
     <!-- Intro -->
     <div class="work-intro">
-      <div class="work-intro__inner"
-        style="display: flex; align-items: center; justify-content: center; gap: 4rem; text-align: left; max-width: 1200px; padding: 0 2rem;">
+      <div class="work-intro__inner">
         <div class="work-intro__text">
           <p class="work-intro__label">A side of me</p>
           <h2 class="work-intro__title">I love movies.</h2>
         </div>
-        <div class="work-intro__image"
-          style="max-width: 420px; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-md);">
-          <img src="components/moviesposter-animation/images-for-movies/image-beside-text.png" alt="I love movies"
-            style="width: 100%; display: block;" />
+        <div class="work-intro__image">
+          <img src="components/moviesposter-animation/images-for-movies/image-beside-text.webp"
+            srcset="components/moviesposter-animation/images-for-movies/image-beside-text-840.webp 840w, components/moviesposter-animation/images-for-movies/image-beside-text.webp 960w"
+            sizes="420px" width="960" height="720" alt="I love movies"
+            loading="lazy" decoding="async" style="width: 100%; display: block;" />
         </div>
       </div>
     </div>
 
     <!-- Pinned animation section -->
-    <div class="work-pin">
-      <!-- Canvases + letters injected by JS -->
-      <div class="work-pin__text"></div>
+    <div class="work-pin" role="region" aria-label="Movie poster gallery" tabindex="0">
 
       <!-- Horizontal card strip -->
       <div class="work-cards">
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image-360.webp 360w, components/moviesposter-animation/images-for-movies/image-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="500" height="741" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 2.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 2.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%202-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%202-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="534" height="755" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 3.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 3.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%203-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%203-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="665" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 4.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 4.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%204-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%204-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 5.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 5.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%205-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%205-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="580" height="859" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 6.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 6.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%206-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%206-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="648" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 7.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 7.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%207-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%207-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 8.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 8.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%208-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%208-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 9.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 9.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%209-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%209-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="648" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 10.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 10.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%2010-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%2010-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
           </div>
         </div>
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 11.png"
-              alt="Movie" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/image copy 11.webp"
+              srcset="components/moviesposter-animation/images-for-movies/image%20copy%2011-360.webp 360w, components/moviesposter-animation/images-for-movies/image%20copy%2011-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Movie" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>Year</p>
@@ -517,8 +473,9 @@
         </div>
 
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/aisha.jpg"
-              alt="Aisha" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/aisha.webp"
+              srcset="components/moviesposter-animation/images-for-movies/aisha-360.webp 360w, components/moviesposter-animation/images-for-movies/aisha-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="550" height="796" alt="Aisha" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Aisha</p>
             <p>2010</p>
@@ -526,8 +483,9 @@
         </div>
 
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/Tamasha.jpg"
-              alt="Tamasha" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/Tamasha.webp"
+              srcset="components/moviesposter-animation/images-for-movies/Tamasha-360.webp 360w, components/moviesposter-animation/images-for-movies/Tamasha-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="640" height="960" alt="Tamasha" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Tamasha</p>
             <p>2015</p>
@@ -535,8 +493,9 @@
         </div>
 
         <div class="work-card">
-          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/ok jaanu.jpg"
-              alt="Ok Jaanu" loading="lazy" /></div>
+          <div class="work-card__img"><img src="components/moviesposter-animation/images-for-movies/ok jaanu.webp"
+              srcset="components/moviesposter-animation/images-for-movies/ok%20jaanu-360.webp 360w, components/moviesposter-animation/images-for-movies/ok%20jaanu-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="679" height="960" alt="Ok Jaanu" loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Ok Jaanu</p>
             <p>2017</p>
@@ -545,8 +504,10 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/The lunchbox movie.jpg" alt="The Lunchbox"
-              loading="lazy" /></div>
+              src="components/moviesposter-animation/images-for-movies/The lunchbox movie.webp"
+              srcset="components/moviesposter-animation/images-for-movies/The%20lunchbox%20movie-360.webp 360w, components/moviesposter-animation/images-for-movies/The%20lunchbox%20movie-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="720" height="960" alt="The Lunchbox"
+              loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>The Lunchbox</p>
             <p>2013</p>
@@ -555,7 +516,9 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/Dev D (2009) Emosanal Attyachar!.jpg" alt="Dev D"
+              src="components/moviesposter-animation/images-for-movies/Dev D (2009) Emosanal Attyachar!.webp"
+              srcset="components/moviesposter-animation/images-for-movies/Dev%20D%20(2009)%20Emosanal%20Attyachar!-360.webp 360w, components/moviesposter-animation/images-for-movies/Dev%20D%20(2009)%20Emosanal%20Attyachar!-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="522" height="755" alt="Dev D"
               loading="lazy" /></div>
           <div class="work-card__copy">
             <p>Dev D</p>
@@ -565,8 +528,10 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/331296116361922913.jpg" alt="Movie"
-              loading="lazy" /></div>
+              src="components/moviesposter-animation/images-for-movies/331296116361922913.webp"
+              srcset="components/moviesposter-animation/images-for-movies/331296116361922913-360.webp 360w, components/moviesposter-animation/images-for-movies/331296116361922913-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="648" height="960" alt="Movie"
+              loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>—</p>
@@ -575,8 +540,10 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/356277020497993304.jpg" alt="Movie"
-              loading="lazy" /></div>
+              src="components/moviesposter-animation/images-for-movies/356277020497993304.webp"
+              srcset="components/moviesposter-animation/images-for-movies/356277020497993304-360.webp 360w, components/moviesposter-animation/images-for-movies/356277020497993304-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="539" height="720" alt="Movie"
+              loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>—</p>
@@ -585,8 +552,10 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/601582462729659664.jpg" alt="Movie"
-              loading="lazy" /></div>
+              src="components/moviesposter-animation/images-for-movies/601582462729659664.webp"
+              srcset="components/moviesposter-animation/images-for-movies/601582462729659664-360.webp 360w, components/moviesposter-animation/images-for-movies/601582462729659664-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="504" height="960" alt="Movie"
+              loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>—</p>
@@ -595,8 +564,10 @@
 
         <div class="work-card">
           <div class="work-card__img"><img
-              src="components/moviesposter-animation/images-for-movies/72479875250408506.jpg" alt="Movie"
-              loading="lazy" /></div>
+              src="components/moviesposter-animation/images-for-movies/72479875250408506.webp"
+              srcset="components/moviesposter-animation/images-for-movies/72479875250408506-360.webp 360w, components/moviesposter-animation/images-for-movies/72479875250408506-480.webp 480w"
+              sizes="(max-width: 600px) 180px, 240px" width="736" height="906" alt="Movie"
+              loading="lazy" decoding="async" /></div>
           <div class="work-card__copy">
             <p>Movie</p>
             <p>—</p>
@@ -609,47 +580,437 @@
   </section>
 
 
-
-
   <!-- =============================================
-     SOME DESIGNS — Hank-D-Tank 3D Cylinder Gallery
+     04. PROJECTS — Stack animation (project-showcase)
      ============================================= -->
-  <section id="designs" aria-label="Some Designs">
-    <div class="designs__header reveal">
-      <p class="designs__label">Visual Explorations</p>
-      <h2>Some <span>Designs</span></h2>
-      <p class="designs__sub">Drag to rotate the 3D cylinder gallery • Tap any poster to expand</p>
+  <!-- =============================================
+     04. PROJECTS — Codegrid Otsuka 3D Cards
+     ============================================= -->
+  <section id="projects" aria-label="Projects">
+
+    <div class="projects__header">
+      <p class="projects__label">Selected Work</p>
+      <h2>My <span>Projects</span></h2>
+      <p class="projects__sub">Select a card to see what I made.</p>
     </div>
 
-    <div class="cylinder-wrapper reveal">
-      <div class="cylinder-stage">
-        <button class="cylinder-arrow cylinder-arrow--prev" id="cylinder-prev" aria-label="Previous poster">‹</button>
-        <canvas id="cylinder-canvas" aria-label="3D Cylinder Gallery of Posters"></canvas>
-        <button class="cylinder-arrow cylinder-arrow--next" id="cylinder-next" aria-label="Next poster">›</button>
+    <div class="projects__stage">
+      <div class="projects__track">
+
+        <!-- Card 1: Space Shooter -->
+        <div class="otsuka-card" data-link="https://github.com/nAItiklearn/SPACE-SHOOTER">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">Game Dev</span>
+                <span class="card-index">01</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/game.webp"
+                  srcset="projects/cs_projects/game-600.webp 600w, projects/cs_projects/game.webp 1200w"
+                  sizes="320px" width="1200" height="696" alt="Space Shooter" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Space Shooter</h3>
+              <div class="card-meta">
+                <p class="card-desc">Retro arcade space shooter built with custom physics and enemy waves.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Hack Club Project</span>
+                  <span class="card-index">01</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">Space Shooter</h3>
+                <p class="card-back-desc">
+                  Pygame arcade space shooter made for Hack Club. Features custom sprite physics, particle explosions,
+                  dynamic wave difficulty, and real-time score tracking.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">Python</span>
+                  <span class="card-tag">Pygame</span>
+                  <span class="card-tag">Hack Club</span>
+                  <span class="card-tag">Game Dev</span>
+                </div>
+              </div>
+              <a href="https://github.com/nAItiklearn/SPACE-SHOOTER" target="_blank" rel="noopener noreferrer"
+                class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Bias Detector -->
+        <div class="otsuka-card" data-link="https://github.com/nAItiklearn/bias-detecter-">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">NLP & AI</span>
+                <span class="card-index">02</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/bias_detector.webp"
+                  srcset="projects/cs_projects/bias_detector-600.webp 600w, projects/cs_projects/bias_detector.webp 817w"
+                  sizes="320px" width="817" height="527" alt="Bias Detector"
+                  loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Bias Detector</h3>
+              <div class="card-meta">
+                <p class="card-desc">Detects emotional framing, sensationalism, and loaded words in media.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Linguistic Analysis</span>
+                  <span class="card-index">02</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">Bias Detector</h3>
+                <p class="card-back-desc">
+                  NLP engine that flags sensationalism, emotional triggers, us-vs-them framing, and manipulative
+                  rhetoric in news headlines and social posts.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">Python</span>
+                  <span class="card-tag">NLP</span>
+                  <span class="card-tag">Text Analysis</span>
+                  <span class="card-tag">Web</span>
+                </div>
+              </div>
+              <a href="https://github.com/nAItiklearn/bias-detecter-" target="_blank" rel="noopener noreferrer"
+                class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Multi-Agent AI Assistant -->
+        <div class="otsuka-card" data-link="https://github.com/nAItiklearn/ai-research-assistant">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">Autonomous AI</span>
+                <span class="card-index">03</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/multi-agent.webp"
+                  srcset="projects/cs_projects/multi-agent-600.webp 600w, projects/cs_projects/multi-agent.webp 1200w"
+                  sizes="320px" width="1200" height="423" alt="Multi-Agent Research Assistant"
+                  loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Multi-Agent AI</h3>
+              <div class="card-meta">
+                <p class="card-desc">Autonomous research assistant powered by Google Gemini 2.5.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Multi-Agent System</span>
+                  <span class="card-index">03</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">AI Research Assistant</h3>
+                <p class="card-back-desc">
+                  Multi-agent architecture using Gemini 2.5 that automates discovering, ingesting, cross-referencing,
+                  and synthesizing academic research papers.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">Python</span>
+                  <span class="card-tag">Gemini 2.5</span>
+                  <span class="card-tag">Multi-Agent</span>
+                  <span class="card-tag">Automation</span>
+                </div>
+              </div>
+              <a href="https://github.com/nAItiklearn/ai-research-assistant" target="_blank" rel="noopener noreferrer"
+                class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Card 4: Match Predictor -->
+        <div class="otsuka-card" data-link="https://github.com/nAItiklearn/T20-final-winner-predictor-">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">Machine Learning</span>
+                <span class="card-index">04</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/ml_model.webp"
+                  srcset="projects/cs_projects/ml_model-600.webp 600w, projects/cs_projects/ml_model.webp 700w"
+                  sizes="320px" width="700" height="405" alt="Match Predictor" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Match Predictor</h3>
+              <div class="card-meta">
+                <p class="card-desc">Cricket match win probability model trained on 3,086 matches.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Predictive ML</span>
+                  <span class="card-index">04</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">Match Predictor</h3>
+                <p class="card-back-desc">
+                  Trained on 3,086 international cricket fixtures with 68.61% accuracy. Predicts winner probability,
+                  momentum shifts, and match trajectory.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">Python</span>
+                  <span class="card-tag">Scikit-learn</span>
+                  <span class="card-tag">Pandas</span>
+                  <span class="card-tag">JSON</span>
+                </div>
+              </div>
+              <a href="https://github.com/nAItiklearn/T20-final-winner-predictor-" target="_blank"
+                rel="noopener noreferrer" class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Card 5: Frequency 2004 -->
+        <div class="otsuka-card" data-link="https://github.com/mishraansh07/Frequency2004">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">Web & Retro Audio</span>
+                <span class="card-index">05</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/freq_2004.webp"
+                  srcset="projects/cs_projects/freq_2004-600.webp 600w, projects/cs_projects/freq_2004.webp 800w"
+                  sizes="320px" width="800" height="600" alt="Frequency 2004" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Frequency 2004</h3>
+              <div class="card-meta">
+                <p class="card-desc">Nostalgic 2000s iPod music platform with real-time shoutbox.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Retro Web App</span>
+                  <span class="card-index">05</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">Frequency 2004</h3>
+                <p class="card-back-desc">
+                  An iPod-era throwback website with synchronized music party rooms, Winamp vibes, live FM shoutbox, and
+                  early-2000s nostalgia.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">HTML/CSS</span>
+                  <span class="card-tag">JavaScript</span>
+                  <span class="card-tag">Web Audio</span>
+                  <span class="card-tag">Retro UI</span>
+                </div>
+              </div>
+              <a href="https://github.com/mishraansh07/Frequency2004" target="_blank" rel="noopener noreferrer"
+                class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Card 6: Portfolio Website -->
+        <div class="otsuka-card" data-link="https://github.com/nAItiklearn/naitik-portfolio">
+          <div class="otsuka-cube">
+            <div class="otsuka-face otsuka-face-front">
+              <div class="card-top">
+                <span class="card-cat">Creative Dev</span>
+                <span class="card-index">06</span>
+              </div>
+              <div class="card-thumb-wrap">
+                <img class="card-thumb" src="projects/cs_projects/port.webp"
+                  srcset="projects/cs_projects/port-600.webp 600w, projects/cs_projects/port.webp 603w"
+                  sizes="320px" width="603" height="528" alt="Portfolio" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="card-title">Portfolio</h3>
+              <div class="card-meta">
+                <p class="card-desc">Interactive portfolio with 3D mosaic flip, canvas drawing, and animations.</p>
+                <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" />
+                </svg>
+              </div>
+            </div>
+            <div class="otsuka-face otsuka-face-back">
+              <div>
+                <div class="card-back-header">
+                  <span class="card-cat">Personal Site</span>
+                  <span class="card-index">06</span>
+                </div>
+                <h3 class="card-back-title" style="margin-top:0.75rem;">Naitik's Portfolio</h3>
+                <p class="card-back-desc">
+                  A home for the projects, notes, and experiments I've made.
+                </p>
+                <div class="card-tags">
+                  <span class="card-tag">GSAP 3D</span>
+                  <span class="card-tag">Three.js</span>
+                  <span class="card-tag">HTML5 Canvas</span>
+                  <span class="card-tag">Design</span>
+                </div>
+              </div>
+              <a href="https://github.com/nAItiklearn/naitik-portfolio" target="_blank" rel="noopener noreferrer"
+                class="card-github-btn">
+                View on GitHub ↗
+              </a>
+            </div>
+            <div class="otsuka-face otsuka-face-right"></div>
+            <div class="otsuka-face otsuka-face-left"></div>
+            <div class="otsuka-face otsuka-face-top"></div>
+            <div class="otsuka-face otsuka-face-bottom"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="projects__hint">
+      <span>⇄</span> Drag or scroll horizontally to explore all 6 projects
+    </div>
+
+  </section>
+
+  <!-- =============================================
+     SOME DESIGNS — Codegrid Mosaic Flip 3D Hover Effect
+     ============================================= -->
+  <section id="designs" aria-label="Some Designs">
+    <div class="designs__header">
+      <p class="designs__label">Visual Explorations</p>
+      <h2>Some <span>Designs</span></h2>
+      <p class="designs__sub">Choose a poster to see the artwork come together.</p>
+    </div>
+
+    <div class="mosaic-spotlight">
+      <div class="mosaic-stage">
+        <img class="designs__poster" id="design-poster" src="components/posters/poster1.webp"
+          width="422" height="592" alt="Dream More poster" loading="lazy" decoding="async" />
       </div>
 
       <nav class="project-list" aria-label="Posters list">
-        <a data-index="0" class="active"><span class="project-list__num">01</span> Dream More</a>
-        <a data-index="1"><span class="project-list__num">02</span> Safar (सफ़र)</a>
-        <a data-index="2"><span class="project-list__num">03</span> Bismillah</a>
-        <a data-index="3"><span class="project-list__num">04</span> Metamorphosis</a>
-        <a data-index="4"><span class="project-list__num">05</span> Padlock</a>
-        <a data-index="5"><span class="project-list__num">06</span> Identity</a>
-        <a data-index="6"><span class="project-list__num">07</span> Platform</a>
+        <button type="button" data-index="1" class="active" aria-pressed="true"><span class="project-list__num">01</span> Dream More</button>
+        <button type="button" data-index="2" aria-pressed="false"><span class="project-list__num">02</span> Safar (सफ़र)</button>
+        <button type="button" data-index="3" aria-pressed="false"><span class="project-list__num">03</span> Bismillah</button>
+        <button type="button" data-index="4" aria-pressed="false"><span class="project-list__num">04</span> Metamorphosis</button>
+        <button type="button" data-index="5" aria-pressed="false"><span class="project-list__num">05</span> Padlock</button>
+        <button type="button" data-index="6" aria-pressed="false"><span class="project-list__num">06</span> Identity</button>
+        <button type="button" data-index="7" aria-pressed="false"><span class="project-list__num">07</span> Platform</button>
       </nav>
     </div>
+  </section>
 
-    <!-- Lightbox Modal for Fullscreen Poster Inspection -->
-    <div class="poster-lightbox" id="poster-lightbox" role="dialog" aria-modal="true" aria-label="Poster Preview">
-      <div class="poster-lightbox__dialog">
-        <button class="poster-lightbox__close" id="lightbox-close" aria-label="Close preview">✕</button>
-        <img class="poster-lightbox__img" id="lightbox-img" src="" alt="Poster preview" />
-        <div class="poster-lightbox__caption">
-          <h3 class="poster-lightbox__title" id="lightbox-title"></h3>
-          <p class="poster-lightbox__cat" id="lightbox-cat"></p>
+  <!-- =============================================
+     SCRAPBOOK — shared visitor doodles
+     ============================================= -->
+  <section id="scrapbook" aria-labelledby="scrapbook-title">
+    <div class="container">
+      <div class="scrapbook__header">
+        <p class="scrapbook__eyebrow">A page for visitors</p>
+        <h2 class="scrapbook__title" id="scrapbook-title">
+          The <span class="scrapbook__title-mark">Scrapbook</span>
+        </h2>
+        <p class="scrapbook__intro">Leave a little drawing. It will join the page for everyone to see.</p>
+        <button class="scrapbook__open" id="scrapbook-open" type="button">✎ Leave a doodle</button>
+      </div>
+
+      <p class="scrapbook__status" id="scrapbook-status" role="status" aria-live="polite">
+        Loading the scrapbook…
+      </p>
+      <div class="scrapbook__grid" id="scrapbook-grid" aria-live="polite"></div>
+    </div>
+
+    <dialog class="scrapbook__dialog" id="scrapbook-dialog" aria-labelledby="scrapbook-dialog-title">
+      <div class="scrapbook__dialog-head">
+        <div>
+          <p class="scrapbook__eyebrow">Your turn</p>
+          <h3 id="scrapbook-dialog-title">Draw on the page</h3>
+        </div>
+        <button class="scrapbook__close" id="scrapbook-close" type="button" aria-label="Close drawing panel">×</button>
+      </div>
+
+      <label class="scrapbook__artist-label" for="scrapbook-artist">Your name or nickname</label>
+      <input class="scrapbook__artist" id="scrapbook-artist" type="text" maxlength="32" autocomplete="nickname"
+        placeholder="What should we call you?" />
+      <p class="scrapbook__error" id="scrapbook-error" role="alert" hidden></p>
+
+      <div class="scrapbook__paper">
+        <canvas id="draw-canvas" aria-label="Drawing area. Draw a doodle to add to the scrapbook."></canvas>
+      </div>
+      <div class="scrapbook__toolbar">
+        <div class="scrapbook__colors" role="group" aria-label="Drawing color">
+          <button class="color-btn active" type="button" data-color="#f40c3f" style="--swatch:#f40c3f" aria-label="Red" title="Red"></button>
+          <button class="color-btn" type="button" data-color="#222222" style="--swatch:#222222" aria-label="Ink" title="Ink"></button>
+          <button class="color-btn" type="button" data-color="#4fc3f7" style="--swatch:#4fc3f7" aria-label="Blue" title="Blue"></button>
+          <button class="color-btn" type="button" data-color="#ffd54f" style="--swatch:#ffd54f" aria-label="Yellow" title="Yellow"></button>
+          <button class="color-btn" type="button" data-color="#61d96b" style="--swatch:#61d96b" aria-label="Green" title="Green"></button>
+          <button class="color-btn" type="button" data-color="#f3a5d2" style="--swatch:#f3a5d2" aria-label="Pink" title="Pink"></button>
+          <button class="color-btn color-btn--eraser" type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="Eraser" title="Eraser"></button>
+        </div>
+        <div class="scrapbook__sizes" role="group" aria-label="Brush size">
+          <button class="size-btn size-btn-sm" type="button" data-size="3" aria-label="Small brush"></button>
+          <button class="size-btn size-btn-md" type="button" data-size="6" aria-label="Medium brush"></button>
+          <button class="size-btn size-btn-lg" type="button" data-size="11" aria-label="Large brush"></button>
+        </div>
+        <div class="scrapbook__actions">
+          <button class="scrapbook__clear" id="canvas-clear" type="button">Clear</button>
+          <button class="scrapbook__send" id="canvas-send" type="button">Add to scrapbook</button>
         </div>
       </div>
-    </div>
+    </dialog>
   </section>
 
   <!-- =============================================
@@ -666,7 +1027,8 @@
         </div>
         <div class="skills__meme-frame">
           <span class="skills__meme-pin" aria-hidden="true">📌</span>
-          <img src="whatcanido-image.jpeg" alt="What I can do" class="skills__meme-img" />
+          <img src="whatcanido-image.webp" srcset="whatcanido-image-440.webp 440w, whatcanido-image.webp 736w"
+            sizes="220px" width="736" height="736" alt="What I can do" class="skills__meme-img" loading="lazy" decoding="async" />
           <span class="skills__meme-caption">expectation vs reality</span>
         </div>
       </div>
@@ -743,105 +1105,7 @@
 
 
   <!-- =============================================
-     06. SCRAPBOOK — Community Doodles & Guestbook
-     ============================================= -->
-  <section id="scrapbook" aria-label="Scrapbook">
-    <div class="container scrapbook__container">
-      <div class="scrapbook__header reveal">
-        <p class="scrapbook__label">Naitik Sahu</p>
-        <h2 class="scrapbook__title">Scrap<span>book</span></h2>
-        <p class="scrapbook__sub">
-          Welcome to my scrapbook! Leave me a message, draw a doodle, or check out what visitors have left!
-        </p>
-        <button class="scrapbook__sign-btn" id="open-scrapbook-modal" aria-haspopup="dialog">
-          <span class="sign-btn__icon">✏️</span> Sign my scrapbook
-        </button>
-      </div>
-
-      <!-- Scrapbook Cards Grid (Reference: 3-column doodle cards) -->
-      <div class="scrapbook__grid" id="scrapbook-grid" role="feed" aria-label="Visitor doodles">
-        <!-- Cards dynamically populated by js/scrapbook.js -->
-      </div>
-
-      <!-- Pagination Controls (Reference: "Previous 1 2 Next") -->
-      <div class="scrapbook__pagination" id="scrapbook-pagination" aria-label="Scrapbook pages">
-        <!-- Pagination buttons populated by js/scrapbook.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Scrapbook Drawing & Signing Modal -->
-  <div class="scrapbook-modal" id="scrapbook-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
-    <div class="scrapbook-modal__backdrop" id="close-scrapbook-modal-backdrop"></div>
-    <div class="scrapbook-modal__dialog">
-      <div class="scrapbook-modal__header">
-        <div class="modal-header__text">
-          <h3 id="modal-title">Sign the Scrapbook 🎨</h3>
-          <p>Draw a doodle, write a note, or say hello! No email needed.</p>
-        </div>
-        <button class="scrapbook-modal__close" id="close-scrapbook-modal" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="scrapbook-modal__body">
-        <!-- Drawing Canvas Area -->
-        <div class="modal-canvas__wrapper">
-          <div class="modal-canvas__theme-toggle">
-            <button type="button" class="theme-toggle-btn active" data-bg="light">⚪ White Paper</button>
-            <button type="button" class="theme-toggle-btn" data-bg="dark">⚫ Dark Board</button>
-          </div>
-
-          <canvas id="scrapbook-draw-canvas" width="380" height="380" aria-label="Scrapbook drawing pad"></canvas>
-
-          <div class="modal-canvas__tools">
-            <div class="modal-colors" aria-label="Color palette">
-              <button type="button" class="m-color-btn active" data-color="#111111" style="background:#111; border-color:#fff;" title="Black"></button>
-              <button type="button" class="m-color-btn" data-color="#f40c3f" style="background:#f40c3f;" title="Red"></button>
-              <button type="button" class="m-color-btn" data-color="#2563eb" style="background:#2563eb;" title="Blue"></button>
-              <button type="button" class="m-color-btn" data-color="#16a34a" style="background:#16a34a;" title="Green"></button>
-              <button type="button" class="m-color-btn" data-color="#eab308" style="background:#eab308;" title="Yellow"></button>
-              <button type="button" class="m-color-btn" data-color="#9333ea" style="background:#9333ea;" title="Purple"></button>
-              <button type="button" class="m-color-btn" data-color="#ffffff" style="background:#fff; border-color:#999;" title="White"></button>
-              <button type="button" class="m-color-btn eraser-btn" data-color="eraser" title="Eraser">🧹</button>
-            </div>
-            <div class="modal-sizes" aria-label="Brush size">
-              <button type="button" class="m-size-btn" data-size="2" title="Fine (2px)">•</button>
-              <button type="button" class="m-size-btn active" data-size="4" title="Medium (4px)">●</button>
-              <button type="button" class="m-size-btn" data-size="8" title="Bold (8px)">⬤</button>
-            </div>
-            <div class="modal-canvas-actions">
-              <button type="button" class="m-tool-btn" id="modal-canvas-undo" title="Undo stroke">↶ Undo</button>
-              <button type="button" class="m-tool-btn" id="modal-canvas-clear" title="Clear canvas">🗑 Clear</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Name and Message fields (NO EMAIL) -->
-        <div class="modal-form__fields">
-          <div class="modal-field">
-            <label for="modal-input-name">Your Name / Nickname <span class="required">*</span></label>
-            <input type="text" id="modal-input-name" placeholder="e.g. Deven, Sam, Artistic Archer..." maxlength="50" required autocomplete="off" />
-            <span class="modal-field__error" id="modal-name-error" style="display:none;"></span>
-          </div>
-
-          <div class="modal-field">
-            <label for="modal-input-message">Message <span class="optional">(optional)</span></label>
-            <input type="text" id="modal-input-message" placeholder="e.g. Loved your site! Keep building :)" maxlength="140" autocomplete="off" />
-          </div>
-        </div>
-      </div>
-
-      <div class="scrapbook-modal__footer">
-        <button type="button" class="modal-btn modal-btn--cancel" id="cancel-scrapbook-modal">Cancel</button>
-        <button type="button" class="modal-btn modal-btn--submit" id="submit-scrapbook-doodle">
-          Post to Scrapbook 🚀
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- =============================================
-     07. CONTACT — "Wanna be friends?"
+     06. CONTACT — "Wanna be friends?"
      ============================================= -->
   <section id="contact" aria-label="Contact">
     <div class="container">
@@ -854,8 +1118,7 @@
             Wanna be<br><span>friends?</span>
           </h2>
           <p class="contact__subtext reveal reveal-delay-1">
-            Drop a message, draw something weird, or just say hi. I'm always up for building, learning, or a good
-            rabbit-hole conversation.
+            Send a note about building, learning, or a project you'd like to talk through.
           </p>
 
           <form class="contact__form" id="contact-form" action="https://formsubmit.co/naiitik1526@gmail.com"
@@ -878,8 +1141,6 @@
                 id="contact-message" rows="5"></textarea>
               <span class="field-error-msg" id="message-error" style="display:none;"></span>
             </div>
-            <!-- Hidden file input for attaching doodle PNG -->
-            <input type="file" name="attachment" id="doodle-file-input" style="display:none;" accept="image/png" />
             <button class="form__submit" type="submit" id="contact-submit">
               Send message
               <span class="form__submit-arrow">→</span>
@@ -897,53 +1158,10 @@
               id="social-github">
               ↗ GitHub
             </a>
-            <a href="https://linkedin.com/in/nAItiklearn" class="social-link" target="_blank" rel="noopener"
+            <a href="https://linkedin.com/in/naitik181818" class="social-link" target="_blank" rel="noopener"
               id="social-linkedin">
               ↗ LinkedIn
             </a>
-            <a href="https://instagram.com/naitiknyc" class="social-link" target="_blank" rel="noopener"
-              id="social-instagram">
-              ↗ Instagram
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Draw canvas -->
-        <div class="contact__right reveal reveal-delay-2">
-          <p class="canvas__label">Draw me something!</p>
-          <div class="canvas__wrapper">
-            <div class="canvas__author-bar">
-              <span class="canvas__author-label">Artist:</span>
-              <input type="text" id="canvas-author" class="canvas__author-input"
-                placeholder="Your name or nickname (e.g. Alex)" maxlength="80" autocomplete="off" />
-            </div>
-            <div class="canvas__error-bar" id="canvas-author-error" style="display:none;"></div>
-            <canvas id="draw-canvas" aria-label="Drawing canvas — draw anything for Naitik"></canvas>
-            <div class="canvas__toolbar">
-              <div class="canvas__colors">
-                <button class="color-btn active" data-color="#f40c3f" style="background:#f40c3f;" aria-label="Red"
-                  title="Red"></button>
-                <button class="color-btn" data-color="#ffffff" style="background:#fff;" aria-label="White"
-                  title="White"></button>
-                <button class="color-btn" data-color="#39FF14" style="background:#39FF14;" aria-label="Green"
-                  title="Green"></button>
-                <button class="color-btn" data-color="#4fc3f7" style="background:#4fc3f7;" aria-label="Blue"
-                  title="Blue"></button>
-                <button class="color-btn" data-color="#ffd54f" style="background:#ffd54f;" aria-label="Yellow"
-                  title="Yellow"></button>
-                <button class="color-btn" data-color="#111111" style="background:#111; border-color: #444;"
-                  aria-label="Eraser" title="Eraser"></button>
-              </div>
-              <div class="canvas__size" aria-label="Brush size">
-                <button class="size-btn size-btn-sm" data-size="2" title="Small brush"></button>
-                <button class="size-btn size-btn-md" data-size="5" title="Medium brush"></button>
-                <button class="size-btn size-btn-lg" data-size="12" title="Large brush"></button>
-              </div>
-              <div class="canvas__actions">
-                <button class="canvas-action-btn" id="canvas-clear">Clear</button>
-                <button class="canvas-action-btn canvas-action-btn--send" id="canvas-send">Send ↗</button>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -951,14 +1169,12 @@
 
       <!-- Footer -->
       <footer class="contact__footer">
-        <p class="contact__footer-copy">© 2026 Naitik. All rights reserved.</p>
+        <p class="contact__footer-copy">© 2026 Naitik. Made with AI unfortunatly😡.</p>
         <div class="contact__footer-links">
           <a href="https://github.com/nAItiklearn" class="contact__footer-link" target="_blank"
             rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/nAItiklearn" class="contact__footer-link" target="_blank"
+          <a href="https://linkedin.com/in/naitik181818" class="contact__footer-link" target="_blank"
             rel="noopener">LinkedIn</a>
-          <a href="https://instagram.com/naitiknyc" class="contact__footer-link" target="_blank"
-            rel="noopener">Instagram</a>
           <a href="mailto:naiitik1526@gmail.com" class="contact__footer-link">Email</a>
         </div>
       </footer>
@@ -971,33 +1187,16 @@
      SCRIPTS — Load order matters
      ============================================= -->
 
-  <!-- Lenis smooth scroll -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-
-  <!-- GSAP + ScrollTrigger + Plugins -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/InertiaPlugin.min.js"
-    integrity="sha512-PEhxb+AivyFXL3zZnE/TwS4sgWRDZRF7aTGVGkiF7ej++sMKTtN+ZfrEo8lPxrfMIOws/1RkVc1Apua29ktRwg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- Three.js (for work section letters only) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- Main (Lenis init + shared setup) — must be first -->
+  <!-- Shared navigation -->
   <script src="js/main.js"></script>
 
   <!-- Section scripts -->
   <script src="js/hero.js?v=4"></script>
-  <script src="js/about.js"></script>
-  <script src="js/work.js"></script>
+  <script src="js/projects.js"></script>
   <script src="js/designs.js?v=3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/scrapbook.js?v=1"></script>
   <script src="js/contact.js?v=3"></script>
-  <script src="js/cursor.js?v=1"></script>
 
 </body>
 

@@ -1,546 +1,294 @@
 /* ====================================================
-   SCRAPBOOK.JS — Community Doodles & Guestbook
-   Renders user-submitted & seed doodles in a grid
-   Supports drawing, signatures, messages, & instant publishing
-   No email required — just name & optional message
+   SCRAPBOOK — public Supabase doodle gallery and canvas
    ==================================================== */
 
 (() => {
-  const scrapbookGrid = document.getElementById('scrapbook-grid');
-  const paginationEl = document.getElementById('scrapbook-pagination');
-  const openModalBtn = document.getElementById('open-scrapbook-modal');
-  const modal = document.getElementById('scrapbook-modal');
-  const closeModalBtn = document.getElementById('close-scrapbook-modal');
-  const cancelModalBtn = document.getElementById('cancel-scrapbook-modal');
-  const modalBackdrop = document.getElementById('close-scrapbook-modal-backdrop');
-  const submitDoodleBtn = document.getElementById('submit-scrapbook-doodle');
+  const dialog = document.getElementById('scrapbook-dialog');
+  const canvas = document.getElementById('draw-canvas');
+  const grid = document.getElementById('scrapbook-grid');
+  const status = document.getElementById('scrapbook-status');
+  const error = document.getElementById('scrapbook-error');
+  const artistInput = document.getElementById('scrapbook-artist');
+  const sendButton = document.getElementById('canvas-send');
 
-  const modalCanvas = document.getElementById('scrapbook-draw-canvas');
-  const modalNameInput = document.getElementById('modal-input-name');
-  const modalMsgInput = document.getElementById('modal-input-message');
-  const modalNameError = document.getElementById('modal-name-error');
+  if (!dialog || !canvas || !grid || !status || !error || !artistInput || !sendButton) return;
 
-  const ITEMS_PER_PAGE = 9;
-  let currentPage = 1;
+  const SUPABASE_URL = 'https://pxkrfxpcgbupzwqxwyib.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_hmgef6o9xORal833xFQNJw_SQbDJewo';
+  const BUCKET = 'scrapbook-doodles';
+  const TABLE = 'scrapbook_doodles';
+  const MAX_IMAGE_BYTES = 512 * 1024;
+  const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const context = canvas.getContext('2d');
 
-  // ─── Storage Management (Real User Submissions Only) ───
-  function getStoredDoodles() {
-    try {
-      const data = localStorage.getItem('naitik_scrapbook_doodles');
-      return data ? JSON.parse(data) : [];
-    } catch (e) {
-      return [];
+  let drawing = false;
+  let hasDrawn = false;
+  let brushColor = '#f40c3f';
+  let brushSize = 6;
+  let initialLoadComplete = false;
+  const pendingDoodles = [];
+  const knownDoodleIds = new Set();
+
+  const setError = (message) => {
+    error.textContent = message;
+    error.hidden = !message;
+  };
+
+  const fillPaper = () => {
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.fillStyle = '#fffefa';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+    context.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.strokeStyle = brushColor;
+    context.lineWidth = brushSize;
+  };
+
+  const resizeCanvas = () => {
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    const previous = document.createElement('canvas');
+    previous.width = canvas.width;
+    previous.height = canvas.height;
+    if (previous.width && previous.height) {
+      previous.getContext('2d').drawImage(canvas, 0, 0);
     }
-  }
 
-  function saveStoredDoodles(doodles) {
-    try {
-      localStorage.setItem('naitik_scrapbook_doodles', JSON.stringify(doodles));
-    } catch (e) {}
-  }
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(bounds.width * ratio);
+    canvas.height = Math.round(bounds.height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.fillStyle = '#fffefa';
+    context.fillRect(0, 0, bounds.width, bounds.height);
+    if (previous.width && previous.height) {
+      context.drawImage(previous, 0, 0, previous.width, previous.height, 0, 0, bounds.width, bounds.height);
+    }
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.strokeStyle = brushColor;
+    context.lineWidth = brushSize;
+  };
 
-  function getAllDoodles() {
-    return getStoredDoodles();
-  }
+  const pointFromEvent = (event) => {
+    const bounds = canvas.getBoundingClientRect();
+    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+  };
 
-  // ─── Render Scrapbook Grid ───
-  function renderScrapbook() {
-    if (!scrapbookGrid) return;
+  canvas.addEventListener('pointerdown', (event) => {
+    drawing = true;
+    canvas.setPointerCapture(event.pointerId);
+    const point = pointFromEvent(event);
+    context.beginPath();
+    context.arc(point.x, point.y, brushSize / 2, 0, Math.PI * 2);
+    context.fillStyle = brushColor;
+    context.fill();
+    context.beginPath();
+    context.moveTo(point.x, point.y);
+    hasDrawn = true;
+  });
 
-    const allDoodles = getAllDoodles();
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drawing) return;
+    const point = pointFromEvent(event);
+    context.strokeStyle = brushColor;
+    context.lineWidth = brushSize;
+    context.lineTo(point.x, point.y);
+    context.stroke();
+  });
 
-    if (allDoodles.length === 0) {
-      scrapbookGrid.innerHTML = `
-        <div class="scrapbook-empty">
-          <div class="scrapbook-empty__icon">🎨</div>
-          <h3 class="scrapbook-empty__title">No doodles yet</h3>
-          <p class="scrapbook-empty__sub">Be the first to draw something or leave a message!</p>
-          <button class="scrapbook__sign-btn scrapbook__sign-btn--empty" id="empty-scrapbook-sign-btn">
-            <span class="sign-btn__icon">✏️</span> Sign the scrapbook
-          </button>
-        </div>
-      `;
-      document.getElementById('empty-scrapbook-sign-btn')?.addEventListener('click', openModal);
-      if (paginationEl) paginationEl.innerHTML = '';
+  const stopDrawing = () => {
+    drawing = false;
+    context.closePath();
+  };
+
+  canvas.addEventListener('pointerup', stopDrawing);
+  canvas.addEventListener('pointercancel', stopDrawing);
+  canvas.addEventListener('lostpointercapture', stopDrawing);
+
+  document.querySelectorAll('.color-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector('.color-btn.active')?.classList.remove('active');
+      button.classList.add('active');
+      brushColor = button.dataset.color;
+    });
+  });
+
+  document.querySelectorAll('.size-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      brushSize = Number(button.dataset.size);
+    });
+  });
+
+  document.getElementById('canvas-clear')?.addEventListener('click', () => {
+    fillPaper();
+    hasDrawn = false;
+    setError('');
+  });
+
+  document.getElementById('scrapbook-open')?.addEventListener('click', () => {
+    setError('');
+    dialog.showModal();
+    requestAnimationFrame(resizeCanvas);
+  });
+
+  document.getElementById('scrapbook-close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  window.addEventListener('resize', resizeCanvas);
+
+  const relativeDate = (dateValue) => {
+    const elapsed = Math.max(0, Date.now() - new Date(dateValue).getTime());
+    if (elapsed < 60_000) return 'Just now';
+    if (elapsed < 3_600_000) return `${Math.floor(elapsed / 60_000)}m ago`;
+    if (elapsed < 86_400_000) return `${Math.floor(elapsed / 3_600_000)}h ago`;
+    return new Date(dateValue).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  };
+
+  const renderDoodle = (doodle) => {
+    const card = document.createElement('article');
+    card.className = 'scrapbook__card';
+    card.dataset.doodleId = doodle.id;
+
+    const imageWrap = document.createElement('div');
+    imageWrap.className = 'scrapbook__image-wrap';
+
+    const image = document.createElement('img');
+    image.className = 'scrapbook__image';
+    image.alt = `Doodle by ${doodle.artist}`;
+    image.loading = 'lazy';
+    image.src = client.storage.from(BUCKET).getPublicUrl(doodle.image_path).data.publicUrl;
+    imageWrap.appendChild(image);
+
+    const meta = document.createElement('div');
+    meta.className = 'scrapbook__card-meta';
+
+    const artist = document.createElement('p');
+    artist.className = 'scrapbook__artist-name';
+    artist.textContent = doodle.artist;
+
+    const date = document.createElement('time');
+    date.className = 'scrapbook__date';
+    date.dateTime = doodle.created_at;
+    date.textContent = relativeDate(doodle.created_at);
+
+    meta.append(artist, date);
+    card.append(imageWrap, meta);
+    return card;
+  };
+
+  const addDoodle = (doodle) => {
+    if (knownDoodleIds.has(doodle.id)) return;
+    knownDoodleIds.add(doodle.id);
+    grid.prepend(renderDoodle(doodle));
+    while (grid.children.length > 24) grid.lastElementChild.remove();
+    status.textContent = `${grid.children.length} recent doodle${grid.children.length === 1 ? '' : 's'}`;
+    status.classList.remove('is-empty');
+  };
+
+  const loadDoodles = async () => {
+    if (!client) {
+      throw new Error('Supabase SDK failed to load.');
+    }
+    const { data, error: loadError } = await client
+      .from(TABLE)
+      .select('id, artist, image_path, created_at')
+      .order('created_at', { ascending: false })
+      .limit(24);
+    if (loadError) throw loadError;
+
+    grid.replaceChildren();
+    knownDoodleIds.clear();
+    data.forEach((doodle) => {
+      knownDoodleIds.add(doodle.id);
+      grid.appendChild(renderDoodle(doodle));
+    });
+    status.textContent = data.length ? `${data.length} recent doodle${data.length === 1 ? '' : 's'}` : 'No doodles yet. Leave the first one.';
+    status.classList.toggle('is-empty', data.length === 0);
+  };
+
+  sendButton.addEventListener('click', async () => {
+    const artist = artistInput.value.trim();
+    if (artist.length < 2) {
+      setError('Add a name or nickname at least 2 characters long.');
+      artistInput.focus();
+      return;
+    }
+    if (!hasDrawn) {
+      setError('Draw something on the page before adding it.');
+      return;
+    }
+    if (!client) {
+      setError('The scrapbook connection is unavailable right now. Please try again later.');
       return;
     }
 
-    const totalPages = Math.ceil(allDoodles.length / ITEMS_PER_PAGE) || 1;
-    if (currentPage > totalPages) currentPage = totalPages;
-    if (currentPage < 1) currentPage = 1;
+    setError('');
+    sendButton.disabled = true;
+    sendButton.textContent = 'Adding…';
 
-    const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-    const pageItems = allDoodles.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
-    scrapbookGrid.innerHTML = '';
-
-    pageItems.forEach((item, index) => {
-      const card = document.createElement('div');
-      card.className = `scrapbook-card ${item.isDark ? 'scrapbook-card--dark' : ''} ${item.isNew ? 'scrapbook-card--new' : ''}`;
-      card.tabIndex = 0;
-      card.setAttribute('role', 'article');
-      card.setAttribute('aria-label', `Doodle by ${item.name}`);
-
-      let messageHtml = '';
-      if (item.message && item.message.trim().length > 0) {
-        // Escape HTML to prevent injection
-        const cleanMsg = item.message
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-        messageHtml = `<div class="scrapbook-card__msg">"${cleanMsg}"</div>`;
+    try {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('The drawing could not be exported.');
+      if (blob.size > MAX_IMAGE_BYTES) {
+        throw new Error('This drawing is too large. Clear some of the page and try again.');
       }
 
-      const cleanName = (item.name || 'Anonymous')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      const imagePath = `${crypto.randomUUID()}.png`;
+      const { error: uploadError } = await client.storage
+        .from(BUCKET)
+        .upload(imagePath, blob, { contentType: 'image/png', upsert: false });
+      if (uploadError) throw uploadError;
 
-      card.innerHTML = `
-        <div class="scrapbook-card__frame">
-          <img src="${item.image}" alt="Doodle by ${cleanName}" class="scrapbook-card__img" loading="lazy" />
-        </div>
-        ${messageHtml}
-        <div class="scrapbook-card__footer">
-          <span class="scrapbook-card__author">${cleanName}</span>
-          <span class="scrapbook-card__date">${item.date || 'visitor'}</span>
-        </div>
-      `;
+      const { data, error: insertError } = await client
+        .from(TABLE)
+        .insert({ artist: artist.slice(0, 32), image_path: imagePath })
+        .select('id, artist, image_path, created_at')
+        .single();
+      if (insertError) throw insertError;
 
-      // Click card to inspect in full resolution
-      card.addEventListener('click', () => {
-        openDoodleViewer(item);
-      });
-
-      scrapbookGrid.appendChild(card);
-    });
-
-    renderPagination(totalPages);
-  }
-
-  // ─── Render Pagination ───
-  function renderPagination(totalPages) {
-    if (!paginationEl) return;
-    if (totalPages <= 1) {
-      paginationEl.innerHTML = '';
-      return;
+      addDoodle(data);
+      dialog.close();
+      artistInput.value = '';
+      fillPaper();
+      hasDrawn = false;
+    } catch (submitError) {
+      console.error('Could not add doodle to the scrapbook:', submitError);
+      setError(submitError.message || 'The doodle could not be added. Please try again.');
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = 'Add to scrapbook';
     }
+  });
 
-    paginationEl.innerHTML = '';
-
-    // Previous Button
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'pagination-btn';
-    prevBtn.textContent = 'Previous';
-    prevBtn.disabled = currentPage === 1;
-    prevBtn.addEventListener('click', () => {
-      if (currentPage > 1) {
-        currentPage--;
-        renderScrapbook();
-        scrollToScrapbookHeader();
-      }
-    });
-    paginationEl.appendChild(prevBtn);
-
-    // Page Number Buttons
-    for (let p = 1; p <= totalPages; p++) {
-      const pageBtn = document.createElement('button');
-      pageBtn.className = `pagination-btn ${p === currentPage ? 'active' : ''}`;
-      pageBtn.textContent = p;
-      pageBtn.addEventListener('click', () => {
-        if (currentPage !== p) {
-          currentPage = p;
-          renderScrapbook();
-          scrollToScrapbookHeader();
+  if (client) {
+    client
+      .channel('scrapbook-doodles')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: TABLE }, ({ new: doodle }) => {
+        if (initialLoadComplete) addDoodle(doodle);
+        else pendingDoodles.push(doodle);
+      })
+      .subscribe((state) => {
+        if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') {
+          console.error(`Scrapbook realtime connection state: ${state}`);
         }
       });
-      paginationEl.appendChild(pageBtn);
-    }
-
-    // Next Button
-    const nextBtn = document.createElement('button');
-    nextBtn.className = 'pagination-btn';
-    nextBtn.textContent = 'Next';
-    nextBtn.disabled = currentPage === totalPages;
-    nextBtn.addEventListener('click', () => {
-      if (currentPage < totalPages) {
-        currentPage++;
-        renderScrapbook();
-        scrollToScrapbookHeader();
-      }
-    });
-    paginationEl.appendChild(nextBtn);
   }
 
-  function scrollToScrapbookHeader() {
-    const sec = document.getElementById('scrapbook');
-    if (sec) {
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  // ─── Drawing Canvas in Modal ───
-  let modalCtx = null;
-  let isDrawingModal = false;
-  let modalColor = '#111111';
-  let modalSize = 4;
-  let isEraser = false;
-  let modalTheme = 'light';
-  let lastModalX = 0;
-  let lastModalY = 0;
-  let modalStrokeHistory = [];
-  let hasDrawnInModal = false;
-
-  function initModalCanvas() {
-    if (!modalCanvas) return;
-    modalCtx = modalCanvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const rect = modalCanvas.getBoundingClientRect();
-    const w = rect.width || 380;
-    const h = rect.height || 380;
-
-    modalCanvas.width = w * dpr;
-    modalCanvas.height = h * dpr;
-    modalCtx.scale(dpr, dpr);
-
-    clearCanvasToBackground();
-
-    modalCtx.lineCap = 'round';
-    modalCtx.lineJoin = 'round';
-  }
-
-  function clearCanvasToBackground() {
-    if (!modalCtx) return;
-    const rect = modalCanvas.getBoundingClientRect();
-    const w = rect.width || 380;
-    const h = rect.height || 380;
-    modalCtx.save();
-    modalCtx.setTransform(1, 0, 0, 1, 0, 0);
-    modalCtx.fillStyle = modalTheme === 'light' ? '#ffffff' : '#07070a';
-    modalCtx.fillRect(0, 0, modalCanvas.width, modalCanvas.height);
-    modalCtx.restore();
-    modalStrokeHistory = [];
-    saveCanvasState();
-  }
-
-  function saveCanvasState() {
-    if (!modalCtx) return;
-    if (modalStrokeHistory.length > 20) modalStrokeHistory.shift();
-    modalStrokeHistory.push(modalCanvas.toDataURL());
-  }
-
-  function undoLastStroke() {
-    if (modalStrokeHistory.length > 1) {
-      modalStrokeHistory.pop(); // Current
-      const prevData = modalStrokeHistory[modalStrokeHistory.length - 1];
-      const img = new Image();
-      img.src = prevData;
-      img.onload = () => {
-        modalCtx.save();
-        modalCtx.setTransform(1, 0, 0, 1, 0, 0);
-        modalCtx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
-        modalCtx.drawImage(img, 0, 0);
-        modalCtx.restore();
-      };
-    } else {
-      clearCanvasToBackground();
-      hasDrawnInModal = false;
-    }
-  }
-
-  function getModalPos(e) {
-    const rect = modalCanvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
-    };
-  }
-
-  function startModalDraw(e) {
-    isDrawingModal = true;
-    const { x, y } = getModalPos(e);
-    lastModalX = x;
-    lastModalY = y;
-  }
-
-  function doModalDraw(e) {
-    if (!isDrawingModal || !modalCtx) return;
-    e.preventDefault();
-    const { x, y } = getModalPos(e);
-
-    modalCtx.strokeStyle = isEraser ? (modalTheme === 'light' ? '#ffffff' : '#07070a') : modalColor;
-    modalCtx.lineWidth = isEraser ? modalSize * 3 : modalSize;
-
-    modalCtx.beginPath();
-    modalCtx.moveTo(lastModalX, lastModalY);
-    modalCtx.lineTo(x, y);
-    modalCtx.stroke();
-
-    lastModalX = x;
-    lastModalY = y;
-    hasDrawnInModal = true;
-  }
-
-  function stopModalDraw() {
-    if (isDrawingModal) {
-      isDrawingModal = false;
-      saveCanvasState();
-    }
-  }
-
-  if (modalCanvas) {
-    modalCanvas.addEventListener('mousedown', startModalDraw);
-    modalCanvas.addEventListener('mousemove', doModalDraw);
-    modalCanvas.addEventListener('mouseup', stopModalDraw);
-    modalCanvas.addEventListener('mouseleave', stopModalDraw);
-
-    modalCanvas.addEventListener('touchstart', startModalDraw, { passive: false });
-    modalCanvas.addEventListener('touchmove', doModalDraw, { passive: false });
-    modalCanvas.addEventListener('touchend', stopModalDraw);
-  }
-
-  // Theme toggle: Light paper vs Dark board
-  document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelector('.theme-toggle-btn.active')?.classList.remove('active');
-      btn.classList.add('active');
-      modalTheme = btn.dataset.bg;
-      if (modalTheme === 'dark') {
-        modalCanvas.classList.add('theme-dark');
-        if (modalColor === '#111111') {
-          modalColor = '#ffffff';
-          document.querySelectorAll('.m-color-btn').forEach(b => b.classList.remove('active'));
-          document.querySelector('.m-color-btn[data-color="#ffffff"]')?.classList.add('active');
-        }
-      } else {
-        modalCanvas.classList.remove('theme-dark');
-        if (modalColor === '#ffffff') {
-          modalColor = '#111111';
-          document.querySelectorAll('.m-color-btn').forEach(b => b.classList.remove('active'));
-          document.querySelector('.m-color-btn[data-color="#111111"]')?.classList.add('active');
-        }
-      }
-      clearCanvasToBackground();
-      hasDrawnInModal = false;
-    });
+  loadDoodles().catch((loadError) => {
+    console.error('Could not load the scrapbook:', loadError);
+    status.textContent = 'The scrapbook could not load. Please try again in a moment.';
+  }).finally(() => {
+    initialLoadComplete = true;
+    pendingDoodles.forEach(addDoodle);
+    pendingDoodles.length = 0;
   });
 
-  // Color selection
-  document.querySelectorAll('.m-color-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelector('.m-color-btn.active')?.classList.remove('active');
-      btn.classList.add('active');
-      const val = btn.dataset.color;
-      if (val === 'eraser') {
-        isEraser = true;
-      } else {
-        isEraser = false;
-        modalColor = val;
-      }
-    });
+  dialog.addEventListener('close', () => {
+    setError('');
   });
-
-  // Brush size selection
-  document.querySelectorAll('.m-size-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelector('.m-size-btn.active')?.classList.remove('active');
-      btn.classList.add('active');
-      modalSize = parseInt(btn.dataset.size, 10);
-    });
-  });
-
-  // Undo & Clear buttons
-  document.getElementById('modal-canvas-undo')?.addEventListener('click', undoLastStroke);
-  document.getElementById('modal-canvas-clear')?.addEventListener('click', () => {
-    clearCanvasToBackground();
-    hasDrawnInModal = false;
-  });
-
-  // ─── Modal Open / Close ───
-  function openModal() {
-    if (!modal) return;
-    modal.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    setTimeout(initModalCanvas, 50);
-  }
-
-  function closeModal() {
-    if (!modal) return;
-    modal.style.display = 'none';
-    document.body.style.overflow = '';
-    if (modalNameError) modalNameError.style.display = 'none';
-  }
-
-  if (openModalBtn) openModalBtn.addEventListener('click', openModal);
-  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-  if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.style.display === 'flex') {
-      closeModal();
-    }
-  });
-
-  // ─── Toast Notification Helper ───
-  function showToast(message) {
-    let toast = document.querySelector('.scrapbook-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'scrapbook-toast';
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 4000);
-  }
-
-  // ─── Add Doodle to Scrapbook API ───
-  function addScrapbookDoodle({ name, message, image, isDark }) {
-    const userDoodles = getStoredDoodles();
-    const newEntry = {
-      id: 'doodle_' + Date.now(),
-      name: name || 'Anonymous',
-      message: message || '',
-      image: image,
-      isDark: Boolean(isDark),
-      isNew: true,
-      date: 'Just now'
-    };
-
-    userDoodles.unshift(newEntry);
-    saveStoredDoodles(userDoodles);
-
-    // Switch to first page so new card is immediately visible at index 0
-    currentPage = 1;
-    renderScrapbook();
-
-    // Scroll to Scrapbook section
-    const sec = document.getElementById('scrapbook');
-    if (sec) {
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    showToast(`Doodle posted to Scrapbook by ${name}! 🎉`);
-
-    // Remove isNew highlight after 4 seconds
-    setTimeout(() => {
-      newEntry.isNew = false;
-      saveStoredDoodles(userDoodles);
-      renderScrapbook();
-    }, 4500);
-  }
-
-  // Expose globally so contact.js can call it directly
-  window.addScrapbookDoodle = addScrapbookDoodle;
-
-  // ─── Submit from Modal ───
-  if (submitDoodleBtn) {
-    submitDoodleBtn.addEventListener('click', () => {
-      const nameVal = modalNameInput?.value.trim() || '';
-      const msgVal = modalMsgInput?.value.trim() || '';
-
-      if (!nameVal || nameVal.length < 2) {
-        if (modalNameError) {
-          modalNameError.textContent = 'Please enter your name or nickname (at least 2 letters)';
-          modalNameError.style.display = 'block';
-        }
-        modalNameInput?.focus();
-        return;
-      }
-
-      if (modalNameError) modalNameError.style.display = 'none';
-
-      let doodleImgUrl = '';
-      if (hasDrawnInModal) {
-        doodleImgUrl = modalCanvas.toDataURL('image/png');
-      } else {
-        // If they only left a message or signature, generate a handwritten note graphic!
-        const temp = document.createElement('canvas');
-        temp.width = 400;
-        temp.height = 400;
-        const tCtx = temp.getContext('2d');
-        tCtx.fillStyle = modalTheme === 'light' ? '#ffffff' : '#0a0a0f';
-        tCtx.fillRect(0, 0, 400, 400);
-
-        // Note text
-        tCtx.font = '700 28px "Montserrat", sans-serif';
-        tCtx.fillStyle = modalTheme === 'light' ? '#111111' : '#ffffff';
-        tCtx.textAlign = 'center';
-        tCtx.fillText(`"${msgVal || 'hello!'}"`, 200, 180);
-
-        tCtx.font = '500 20px "Space Mono", monospace';
-        tCtx.fillStyle = '#f40c3f';
-        tCtx.fillText(`— ${nameVal}`, 200, 230);
-
-        doodleImgUrl = temp.toDataURL('image/png');
-      }
-
-      addScrapbookDoodle({
-        name: nameVal,
-        message: msgVal,
-        image: doodleImgUrl,
-        isDark: modalTheme === 'dark'
-      });
-
-      // Clear inputs and close
-      if (modalNameInput) modalNameInput.value = '';
-      if (modalMsgInput) modalMsgInput.value = '';
-      clearCanvasToBackground();
-      hasDrawnInModal = false;
-      closeModal();
-    });
-  }
-
-  // Clear name error on typing
-  modalNameInput?.addEventListener('input', () => {
-    if (modalNameError) modalNameError.style.display = 'none';
-  });
-
-  // ─── Doodle Viewer Lightbox ───
-  function openDoodleViewer(item) {
-    let viewer = document.getElementById('doodle-lightbox');
-    if (!viewer) {
-      viewer = document.createElement('div');
-      viewer.id = 'doodle-lightbox';
-      viewer.className = 'poster-lightbox';
-      viewer.innerHTML = `
-        <div class="poster-lightbox__dialog">
-          <button class="poster-lightbox__close" id="doodle-lightbox-close" aria-label="Close viewer">✕</button>
-          <img class="poster-lightbox__img" id="doodle-lightbox-img" src="" alt="Doodle full view" style="background:#fff; padding:12px;" />
-          <div class="poster-lightbox__caption">
-            <h3 class="poster-lightbox__title" id="doodle-lightbox-title"></h3>
-            <p class="poster-lightbox__cat" id="doodle-lightbox-msg"></p>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(viewer);
-
-      viewer.addEventListener('click', (e) => {
-        if (e.target === viewer || e.target.id === 'doodle-lightbox-close') {
-          viewer.classList.remove('is-open');
-          document.body.style.overflow = '';
-        }
-      });
-    }
-
-    const img = viewer.querySelector('#doodle-lightbox-img');
-    const title = viewer.querySelector('#doodle-lightbox-title');
-    const msg = viewer.querySelector('#doodle-lightbox-msg');
-
-    img.src = item.image;
-    img.style.background = item.isDark ? '#07070a' : '#ffffff';
-    title.textContent = `Doodle by ${item.name}`;
-    msg.textContent = item.message ? `"${item.message}"` : `Posted in scrapbook`;
-
-    viewer.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  // Initialize
-  renderScrapbook();
 })();

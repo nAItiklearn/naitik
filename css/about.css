@@ -15,16 +15,13 @@
   position: relative;
 }
 
-/* Container starts rotated — JS unwinds to 0 on scroll */
+/* Static panels keep the content readable without scroll-driven movement. */
 .about-panel__inner {
   min-height: 100vh;
   padding: clamp(3rem, 8vw, 6rem) var(--container-px);
   display: flex;
   align-items: center;
   gap: clamp(2rem, 5vw, 6rem);
-  transform: rotate(25deg);
-  transform-origin: bottom left;
-  will-change: transform;
 }
 
 /* Panel color themes — all light, red accent */
@@ -81,7 +78,7 @@
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 1.7;
   color: var(--clr-text-muted);
-  max-width: 42ch;
+  max-width: none;
 }
 
 .about-panel__body strong {
@@ -108,7 +105,8 @@
   font-weight: 300;
   color: var(--clr-text-dim);
   line-height: 1.5;
-  max-width: 28ch;
+  width: 100%;
+  max-width: none;
   border-right: 2px solid var(--clr-red);
   padding-right: var(--sp-6);
 }

@@ -101,7 +101,12 @@
   transform-style: preserve-3d;
   cursor: pointer;
   transform: translateZ(calc(var(--card-depth) / -2));
-  will-change: transform;
+  transition: transform 550ms ease;
+}
+
+.otsuka-card:hover .otsuka-cube,
+.otsuka-card:focus-within .otsuka-cube {
+  transform: translateZ(calc(var(--card-depth) / -2)) rotateX(180deg);
 }
 
 /* Face common */

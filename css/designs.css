@@ -1,311 +1,136 @@
 /* ====================================================
-   DESIGNS SECTION — Hank-D-Tank 3D Cylinder Gallery
-   GSAP + Canvas 2D cylindrical slicing projection
-   Preserves 100% of poster dimensions without clipping
+   DESIGNS — clean poster viewer
    ==================================================== */
 
 #designs {
-  position: relative;
-  background: #0a0a0d;
-  color: #ffffff;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(3rem, 6vh, 5.5rem) 1.5rem;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Subtle background radial glow */
-#designs::before {
-  content: '';
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70vw;
-  height: 500px;
-  background: radial-gradient(ellipse, rgba(244, 12, 63, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
+  padding: clamp(4.5rem, 9vh, 7rem) var(--container-px);
+  background: #ffffff;
+  color: var(--clr-text);
 }
 
 .designs__header {
+  width: min(100%, var(--container-max));
+  margin: 0 auto clamp(2rem, 5vw, 3.5rem);
   text-align: center;
-  z-index: 10;
-  margin-bottom: clamp(1rem, 2.5vh, 2rem);
-  max-width: 800px;
 }
 
 .designs__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--clr-red);
   margin-bottom: var(--sp-2);
+  color: var(--clr-red);
+  font-size: var(--text-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .designs__header h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  line-height: 1.1;
-  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.05;
 }
 
-.designs__header span {
+.designs__header h2 span {
   color: var(--clr-red);
+  text-decoration: underline wavy #7dd3e8;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
 }
 
 .designs__sub {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.65);
-  margin-top: var(--sp-2);
+  margin-top: var(--sp-3);
+  color: var(--clr-text-muted);
+  font-size: var(--text-lg);
 }
 
-/* ─── Cylinder Stage Container ─── */
-.cylinder-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 1400px;
-  display: flex;
-  flex-direction: column;
+.mosaic-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
   align-items: center;
-  z-index: 5;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  width: min(100%, var(--container-max));
+  margin: 0 auto;
 }
 
-.cylinder-stage {
-  position: relative;
-  width: 100%;
-  height: clamp(500px, 64vh, 680px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  touch-action: pan-y;
+.mosaic-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(360px, 56vw, 590px);
 }
 
-#cylinder-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: pan-y;
+.designs__poster {
+  width: auto;
+  height: clamp(340px, 48vw, 560px);
+  max-width: 100%;
+  object-fit: contain;
+  transition: opacity 140ms ease;
 }
 
-#cylinder-canvas:active {
-  cursor: grabbing;
+.designs__poster.is-changing {
+  opacity: 0.45;
 }
 
-/* Arrow Navigation Buttons */
-.cylinder-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(20, 20, 26, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 15;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-
-.cylinder-arrow:hover {
-  background: var(--clr-red);
-  border-color: var(--clr-red);
-  transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 0 20px rgba(244, 12, 63, 0.45);
-}
-
-.cylinder-arrow--prev {
-  left: clamp(10px, 2.5vw, 28px);
-}
-
-.cylinder-arrow--next {
-  right: clamp(10px, 2.5vw, 28px);
-}
-
-/* Navigation List / Bottom Dock */
 .project-list {
-  position: relative;
+  display: grid;
+  gap: 4px;
+}
+
+.project-list button {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.2rem;
-  z-index: 15;
-  background: rgba(16, 16, 20, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 0.7rem 1.2rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  max-width: 95%;
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-height: 46px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
+  text-align: left;
+  font-size: var(--text-lg);
+  transition: color var(--dur-fast) ease, padding-left var(--dur-fast) ease;
 }
 
-.project-list a {
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-body);
-  font-size: clamp(0.75rem, 1vw, 0.84rem);
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-full);
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
+.project-list button:hover,
+.project-list button.active {
+  padding-left: 16px;
+  color: var(--clr-red);
 }
 
-.project-list a:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.project-list a.active {
-  color: #ffffff;
-  background: rgba(244, 12, 63, 0.2);
-  border: 1px solid rgba(244, 12, 63, 0.45);
-  font-weight: 600;
-  box-shadow: 0 0 16px rgba(244, 12, 63, 0.25);
+.project-list button:focus-visible {
+  outline: 2px solid #45bad6;
+  outline-offset: 2px;
 }
 
 .project-list__num {
+  color: #888888;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--clr-red);
-  letter-spacing: 0.05em;
-  opacity: 0.9;
+  font-size: var(--text-sm);
 }
 
-.project-list a.active .project-list__num {
-  color: #ff4d6d;
-}
-
-/* ─── Poster Lightbox ─── */
-.poster-lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.poster-lightbox.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.poster-lightbox__dialog {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: scale(0.92);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.poster-lightbox.is-open .poster-lightbox__dialog {
-  transform: scale(1);
-}
-
-.poster-lightbox__img {
-  max-width: 85vw;
-  max-height: 78vh;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.poster-lightbox__caption {
-  margin-top: 1rem;
-  text-align: center;
-}
-
-.poster-lightbox__title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.poster-lightbox__cat {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--clr-red);
-  margin-top: 0.25rem;
-}
-
-.poster-lightbox__close {
-  position: absolute;
-  top: -45px;
-  right: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.poster-lightbox__close:hover {
-  background: var(--clr-red);
-  border-color: var(--clr-red);
-}
-
-@media (max-width: 768px) {
-  .cylinder-stage {
-    height: 480px;
+@media (max-width: 700px) {
+  #designs {
+    padding-inline: var(--container-px);
   }
-  .cylinder-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
+
+  .mosaic-spotlight {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
   }
+
+  .mosaic-stage {
+    min-height: 0;
+  }
+
+  .designs__poster {
+    height: min(110vw, 480px);
+  }
+
   .project-list {
-    border-radius: var(--radius-md);
-    padding: 0.5rem 0.8rem;
-    gap: 0.3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--sp-3);
   }
-  .project-list a {
-    font-size: 0.72rem;
-    padding: 0.3rem 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .designs__poster,
+  .project-list button {
+    transition: none;
   }
 }

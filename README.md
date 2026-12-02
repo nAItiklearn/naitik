@@ -71,6 +71,14 @@ naitik-port/
 - Live HTML5 canvas drawing in the contact section
 - Fully responsive
 
+## Scrapbook setup
+
+Run `supabase/scrapbook.sql` once in the Supabase SQL Editor to create the public
+gallery table, image bucket, and row-level security policies. The browser uses a
+Supabase publishable key; never put a service-role key in the site. Doodles are
+public as soon as submitted, so review the Supabase policies before changing the
+gallery to accept other content.
+
 ---
 
 ## 🧑‍💻 About Me

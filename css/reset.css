@@ -9,13 +9,8 @@
 }
 
 html {
-  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
 }
 
 body {
@@ -70,21 +65,10 @@ section {
 
 /* ─── Scroll reveal base (JS adds .is-visible) ─── */
 .reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity var(--dur-slow) var(--ease-expo),
-              transform var(--dur-slow) var(--ease-expo);
-}
-
-.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  transition: none;
 }
-
-.reveal-delay-1 { transition-delay: 100ms; }
-.reveal-delay-2 { transition-delay: 200ms; }
-.reveal-delay-3 { transition-delay: 300ms; }
-.reveal-delay-4 { transition-delay: 400ms; }
 
 /* ─── Reduce motion ─── */
 @media (prefers-reduced-motion: reduce) {
